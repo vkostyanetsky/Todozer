@@ -141,6 +141,9 @@ class TaskTodo(item_todo.ItemTodo):
                     date1 = datetime.datetime.strptime(date1, time_format)
                     date2 = datetime.datetime.strptime(date2, time_format)
 
+                    if date2 < date1:
+                        date2 += datetime.timedelta(days=1)
+
                     result = (date2 - date1).total_seconds()
 
         return result
