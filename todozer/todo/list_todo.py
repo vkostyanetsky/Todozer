@@ -1,6 +1,5 @@
 """Contains a list class of objects intended to contain tasks to do."""
 
-
 import datetime
 import re
 
@@ -89,9 +88,11 @@ class ListTodo(item_todo.ItemTodo):
 
         self.items = sorted(
             self.items,
-            key=lambda item: datetime.time(hour=23, minute=59, second=59)
-            if not item.has_time
-            else item.time,
+            key=lambda item: (
+                datetime.time(hour=23, minute=59, second=59)
+                if not item.has_time
+                else item.time
+            ),
         )
 
     def get_scheduled_tasks(self) -> list[task_todo.TaskTodo]:

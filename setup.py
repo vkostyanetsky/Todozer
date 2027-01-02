@@ -3,7 +3,6 @@
 from setuptools import setup
 from todozer.constants import VERSION
 
-
 setup(
     name="todozer",
     version=VERSION,
